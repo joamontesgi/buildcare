@@ -8,5 +8,5 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
-Route::get('/matriculados', [MatriculadoController::class, 'index']);
+Route::get('/historia_academica/{periodo}', [MatriculadoController::class, 'historiaAcademica']);
 Route::post('/matriculados/import', [MatriculadoController::class, 'import']);

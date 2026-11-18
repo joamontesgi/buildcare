@@ -5,7 +5,7 @@ namespace App\Support;
 final class MatriculadoFields
 {
     /**
-     * Campos expuestos en GET /api/matriculados (orden de respuesta).
+     * Campos expuestos en GET /api/historia_academica/{periodo} (orden de respuesta).
      *
      * @var list<string>
      */

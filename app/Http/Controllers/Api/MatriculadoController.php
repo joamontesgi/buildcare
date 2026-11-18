@@ -6,14 +6,20 @@ use App\Http\Controllers\Controller;
 use App\Models\Matriculado;
 use App\Services\MatriculadoExcelImporter;
 use App\Services\MatriculadoPresenter;
+use App\Support\AcademicPeriod;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class MatriculadoController extends Controller
 {
-  public function index(MatriculadoPresenter $presenter): JsonResponse
+  public function historiaAcademica(string $periodo, MatriculadoPresenter $presenter): JsonResponse
   {
+    if (! AcademicPeriod::isValid($periodo)) {
+      return response()->json(['message' => 'Periodo académico inválido. Use formato AAAA_1 o AAAA_2.'], 422);
+    }
+
     $data = Matriculado::query()
+      ->where('periodo', $periodo)
       ->orderBy('id')
       ->get()
       ->map(fn (Matriculado $row) => $presenter->toPublicArray($row))

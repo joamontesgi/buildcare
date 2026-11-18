@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Matriculado;
+use App\Support\AcademicPeriod;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -45,7 +46,8 @@ class MatriculadoFactory extends Factory
             'promedio_actual' => $promedioActual,
             'cupo_creditos' => $cupo,
             'porcentaje_avance' => $avance,
-            'periodo_papa' => fake()->randomElement(['2024-2S', '2025-1S', '2025-2S']),
+            'periodo_papa' => fake()->randomElement(['2024-2S', '2025-1S', '2025-2S', '2026-1S']),
+            'periodo' => fake()->randomElement(AcademicPeriod::seedPeriods()),
             'tipcolegio' => fake()->randomElement(['OFICIAL', 'PRIVADO', 'OTRO']),
             'ano_terminacion_colegio' => (string) fake()->numberBetween(2010, 2025),
         ];

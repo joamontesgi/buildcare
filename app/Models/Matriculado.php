@@ -29,6 +29,7 @@ class Matriculado extends Model
     'cupo_creditos',
     'porcentaje_avance',
     'periodo_papa',
+    'periodo',
     'tipcolegio',
     'ano_terminacion_colegio',
   ];

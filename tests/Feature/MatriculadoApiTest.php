@@ -13,7 +13,7 @@ class MatriculadoApiTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_get_returns_public_fields_and_faker_for_sensitive_data(): void
+    public function test_historia_academica_returns_public_fields_and_faker_for_sensitive_data(): void
     {
         Matriculado::query()->create([
             'nombre_legal' => 'NombreReal',
@@ -26,9 +26,10 @@ class MatriculadoApiTest extends TestCase
             'porcentaje_avance' => '45.50',
             'matriculas' => '7',
             'periodo_papa' => '2025-2S',
+            'periodo' => '2026_1',
         ]);
 
-        $response = $this->getJson('/api/matriculados');
+        $response = $this->getJson('/api/historia_academica/2026_1');
 
         $response->assertOk();
         $row = $response->json('data.0');
@@ -48,6 +49,30 @@ class MatriculadoApiTest extends TestCase
         $this->assertSame('45.50', $row['PORCENTAJE_AVANCE']);
         $this->assertSame('7', $row['CANTIDAD_MATRICULAS']);
         $this->assertSame('2025-2S', $row['PERIODO_PAPA']);
+    }
+
+    public function test_historia_academica_filters_rows_by_periodo(): void
+    {
+        Matriculado::query()->create([
+            'documento' => '100',
+            'periodo' => '2026_1',
+        ]);
+        Matriculado::query()->create([
+            'documento' => '200',
+            'periodo' => '2025_2',
+        ]);
+
+        $response = $this->getJson('/api/historia_academica/2026_1');
+
+        $response->assertOk();
+        $this->assertCount(1, $response->json('data'));
+    }
+
+    public function test_historia_academica_rejects_invalid_periodo(): void
+    {
+        $response = $this->getJson('/api/historia_academica/2025-2');
+
+        $response->assertStatus(422);
     }
 
     public function test_post_imports_only_allowed_columns_from_excel(): void
