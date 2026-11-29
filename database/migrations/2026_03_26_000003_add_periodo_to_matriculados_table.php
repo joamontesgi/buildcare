@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('matriculados', function (Blueprint $table) {
-            $table->string('periodo', 16)->nullable()->index()->after('periodo_papa');
+            $table->string('periodo', 16)->nullable()->index()->after('porcentaje_avance');
         });
     }
 

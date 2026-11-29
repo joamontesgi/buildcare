@@ -25,7 +25,6 @@ class MatriculadoApiTest extends TestCase
             'cupo_creditos' => 16,
             'porcentaje_avance' => '45.50',
             'matriculas' => '7',
-            'periodo_papa' => '2025-2S',
             'periodo' => '2026_1',
         ]);
 
@@ -48,7 +47,6 @@ class MatriculadoApiTest extends TestCase
         $this->assertSame(16, $row['CUPO_CREDITOS']);
         $this->assertSame('45.50', $row['PORCENTAJE_AVANCE']);
         $this->assertSame('7', $row['CANTIDAD_MATRICULAS']);
-        $this->assertSame('2025-2S', $row['PERIODO_PAPA']);
     }
 
     public function test_historia_academica_filters_rows_by_periodo(): void
@@ -96,6 +94,5 @@ class MatriculadoApiTest extends TestCase
         $stored = Matriculado::query()->first();
         $this->assertNotNull($stored->acceso);
         $this->assertNotNull($stored->papa);
-        $this->assertNotNull($stored->periodo_papa);
     }
 }

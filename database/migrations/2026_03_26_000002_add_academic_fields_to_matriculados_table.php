@@ -16,7 +16,6 @@ return new class extends Migration
             $table->decimal('promedio_actual', 4, 2)->nullable()->after('papa');
             $table->unsignedSmallInteger('cupo_creditos')->nullable()->after('promedio_actual');
             $table->decimal('porcentaje_avance', 5, 2)->nullable()->after('cupo_creditos');
-            $table->string('periodo_papa')->nullable()->after('porcentaje_avance');
         });
     }
 
@@ -31,7 +30,6 @@ return new class extends Migration
                 'promedio_actual',
                 'cupo_creditos',
                 'porcentaje_avance',
-                'periodo_papa',
             ]);
         });
     }

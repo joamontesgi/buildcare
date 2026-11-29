@@ -19,7 +19,6 @@ final class MatriculadoFields
         'CUPO_CREDITOS',
         'PORCENTAJE_AVANCE',
         'CANTIDAD_MATRICULAS',
-        'PERIODO_PAPA',
     ];
 
     /** @var list<string> Campos reemplazados por Faker en respuestas GET. */
@@ -57,7 +56,6 @@ final class MatriculadoFields
         'PROMEDIO_ACTUAL' => 'promedio_actual',
         'CUPO_CREDITOS' => 'cupo_creditos',
         'PORCENTAJE_AVANCE' => 'porcentaje_avance',
-        'PERIODO_PAPA' => 'periodo_papa',
     ];
 
     /**
