@@ -73,6 +73,29 @@ class MatriculadoApiTest extends TestCase
         $response->assertStatus(422);
     }
 
+    public function test_documentos_disponibles_returns_sample_cedulas(): void
+    {
+        Matriculado::query()->create([
+            'documento' => '1053123456',
+            'nombre_legal' => 'Camila',
+            'apellido1_legal' => 'Rodríguez',
+            'apellido2_legal' => 'García',
+            'periodo' => '2026_1',
+        ]);
+        Matriculado::query()->create([
+            'documento' => '9876543210',
+            'nombre_legal' => 'Juan',
+            'periodo' => '2025_2',
+        ]);
+
+        $response = $this->getJson('/api/historia_academica/documentos?limit=5');
+
+        $response->assertOk();
+        $this->assertCount(2, $response->json('data'));
+        $this->assertSame('1053123456', $response->json('data.0.DOCUMENTO'));
+        $this->assertSame('/api/historia_academica/documento/1053123456', $response->json('consulta_ejemplo'));
+    }
+
     public function test_historia_academica_por_documento_returns_real_identity_and_periodo(): void
     {
         Matriculado::query()->create([

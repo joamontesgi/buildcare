@@ -29,6 +29,35 @@ class MatriculadoController extends Controller
     return response()->json(['data' => $data]);
   }
 
+  public function documentosDisponibles(Request $request): JsonResponse
+  {
+    $limit = (int) $request->query('limit', 10);
+    $limit = min(max($limit, 1), 50);
+
+    $data = Matriculado::query()
+      ->whereNotNull('documento')
+      ->where('documento', '!=', '')
+      ->orderBy('id')
+      ->get()
+      ->unique('documento')
+      ->take($limit)
+      ->values()
+      ->map(fn (Matriculado $row) => [
+        'DOCUMENTO' => $row->documento,
+        'NOMBRE_LEGAL' => $row->nombre_legal,
+        'APELLIDO1_LEGAL' => $row->apellido1_legal,
+        'APELLIDO2_LEGAL' => $row->apellido2_legal,
+        'PERIODO' => $row->periodo,
+      ]);
+
+    return response()->json([
+      'data' => $data,
+      'consulta_ejemplo' => $data->isNotEmpty()
+        ? '/api/historia_academica/documento/'.$data->first()['DOCUMENTO']
+        : null,
+    ]);
+  }
+
   public function historiaAcademicaPorDocumento(string $documento, MatriculadoPresenter $presenter): JsonResponse
   {
     $documento = ColombianCedula::normalize($documento);
