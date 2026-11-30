@@ -21,6 +21,17 @@ class MatriculadoSeeder extends Seeder
         $perPeriod = (int) ceil(self::COUNT / count($periodos));
         $remaining = self::COUNT;
 
+        Matriculado::factory()->create([
+            'nombre_legal' => 'Camila',
+            'apellido1_legal' => 'Rodríguez',
+            'apellido2_legal' => 'García',
+            'documento' => '1053123456',
+            'login' => 'u53123456',
+            'correo' => 'u53123456@unal.edu.co',
+            'periodo' => '2026_1',
+        ]);
+        $remaining--;
+
         foreach ($periodos as $index => $periodo) {
             $count = $index === array_key_last($periodos)
                 ? $remaining

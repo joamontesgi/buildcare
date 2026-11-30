@@ -7,6 +7,7 @@ use App\Models\Matriculado;
 use App\Services\MatriculadoExcelImporter;
 use App\Services\MatriculadoPresenter;
 use App\Support\AcademicPeriod;
+use App\Support\ColombianCedula;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -23,6 +24,31 @@ class MatriculadoController extends Controller
       ->orderBy('id')
       ->get()
       ->map(fn (Matriculado $row) => $presenter->toPublicArray($row))
+      ->values();
+
+    return response()->json(['data' => $data]);
+  }
+
+  public function historiaAcademicaPorDocumento(string $documento, MatriculadoPresenter $presenter): JsonResponse
+  {
+    $documento = ColombianCedula::normalize($documento);
+
+    if (! ColombianCedula::isValid($documento)) {
+      return response()->json(['message' => 'Documento inválido. Use una cédula colombiana de 10 dígitos.'], 422);
+    }
+
+    $rows = Matriculado::query()
+      ->where('documento', $documento)
+      ->orderBy('periodo')
+      ->orderBy('id')
+      ->get();
+
+    if ($rows->isEmpty()) {
+      return response()->json(['message' => 'No se encontró matriculado con ese documento.'], 404);
+    }
+
+    $data = $rows
+      ->map(fn (Matriculado $row) => $presenter->toPublicArrayByDocument($row))
       ->values();
 
     return response()->json(['data' => $data]);

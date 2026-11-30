@@ -12,13 +12,13 @@ class MatriculadoPresenter
     /**
      * @return array<string, mixed>
      */
-    public function toPublicArray(Matriculado $matriculado): array
+    public function toPublicArray(Matriculado $matriculado, bool $revealSensitive = false): array
     {
         $faker = $this->fakerFor($matriculado->id);
 
         $row = [];
         foreach (MatriculadoFields::API_PUBLIC as $field) {
-            if (in_array($field, MatriculadoFields::SENSITIVE, true)) {
+            if (! $revealSensitive && in_array($field, MatriculadoFields::SENSITIVE, true)) {
                 $row[$field] = $this->fakeSensitive($field, $faker);
 
                 continue;
@@ -27,6 +27,17 @@ class MatriculadoPresenter
             $attribute = MatriculadoFields::fieldToAttribute($field);
             $row[$field] = $matriculado->{$attribute};
         }
+
+        return $row;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function toPublicArrayByDocument(Matriculado $matriculado): array
+    {
+        $row = $this->toPublicArray($matriculado, revealSensitive: true);
+        $row['PERIODO'] = $matriculado->periodo;
 
         return $row;
     }
@@ -45,7 +56,7 @@ class MatriculadoPresenter
             'NOMBRE_LEGAL' => $faker->firstName(),
             'APELLIDO1_LEGAL' => $faker->lastName(),
             'APELLIDO2_LEGAL' => $faker->lastName(),
-            'DOCUMENTO' => (string) $faker->numberBetween(10_000_000, 99_999_999_999),
+            'DOCUMENTO' => (string) $faker->numberBetween(1_000_000_000, 9_999_999_999),
             default => $faker->word(),
         };
     }

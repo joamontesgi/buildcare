@@ -73,6 +73,46 @@ class MatriculadoApiTest extends TestCase
         $response->assertStatus(422);
     }
 
+    public function test_historia_academica_por_documento_returns_real_identity_and_periodo(): void
+    {
+        Matriculado::query()->create([
+            'nombre_legal' => 'Andrés',
+            'apellido1_legal' => 'Vélez',
+            'apellido2_legal' => 'Muñoz',
+            'documento' => '1053123456',
+            'papa' => '3.20',
+            'promedio_actual' => '3.45',
+            'cupo_creditos' => 18,
+            'porcentaje_avance' => '60.00',
+            'matriculas' => '5',
+            'periodo' => '2026_1',
+        ]);
+
+        $response = $this->getJson('/api/historia_academica/documento/1053123456');
+
+        $response->assertOk();
+        $row = $response->json('data.0');
+        $this->assertSame('Andrés', $row['NOMBRE_LEGAL']);
+        $this->assertSame('Vélez', $row['APELLIDO1_LEGAL']);
+        $this->assertSame('Muñoz', $row['APELLIDO2_LEGAL']);
+        $this->assertSame('1053123456', $row['DOCUMENTO']);
+        $this->assertSame('2026_1', $row['PERIODO']);
+    }
+
+    public function test_historia_academica_por_documento_rejects_invalid_cedula(): void
+    {
+        $response = $this->getJson('/api/historia_academica/documento/1053');
+
+        $response->assertStatus(422);
+    }
+
+    public function test_historia_academica_por_documento_returns_not_found_when_missing(): void
+    {
+        $response = $this->getJson('/api/historia_academica/documento/1234567890');
+
+        $response->assertNotFound();
+    }
+
     public function test_post_imports_only_allowed_columns_from_excel(): void
     {
         $source = base_path('MATRICULADOS 2026-1S.xlsx');
